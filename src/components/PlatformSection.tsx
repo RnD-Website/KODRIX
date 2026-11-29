@@ -15,11 +15,19 @@ function AgentArt({ id, hue }: { id: string; hue: string }) {
     review: ["+ validate(input)", "- legacy()", "⚠ missing test"],
   };
   return (
-    <div className="relative h-[230px] overflow-hidden rounded-t-[11px]" style={{ background: `radial-gradient(120% 90% at 20% 0%, ${hue}55, transparent 60%), #0b0d13` }}>
-      <div className={`${common} opacity-[.18]`} style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "28px 28px" }} />
-      <div className="absolute inset-x-5 bottom-5 rounded-lg border border-line bg-black/55 p-3 font-mono text-[10.5px] leading-[17px] text-fg-2 backdrop-blur transition-transform duration-500 ease-out group-hover:-translate-y-2">
-        <div className="mb-1.5 flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><i className="h-1.5 w-1.5 rounded-full bg-white/20" /></div>
-        {rows[id].map((r, i) => <div key={i} className={i === 0 ? "text-fg" : ""}>{r}</div>)}
+    <div className="relative h-[150px] overflow-hidden rounded-t-[11px] border-b border-line" style={{ background: `radial-gradient(90% 70% at 15% 0%, ${hue}40, transparent 65%), #0b0d13` }}>
+      <div className={`${common} opacity-[.14]`} style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "24px 24px", maskImage: "linear-gradient(180deg,#000,transparent 85%)", WebkitMaskImage: "linear-gradient(180deg,#000,transparent 85%)" }} />
+      <div className="absolute inset-x-4 bottom-0 top-5 rounded-t-lg border border-b-0 border-white/10 bg-black/60 p-3.5 font-mono text-[10.5px] leading-[18px] text-fg-2 shadow-[0_-12px_40px_-12px_rgba(0,0,0,.8)] backdrop-blur transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+        <div className="mb-2.5 flex items-center justify-between">
+          <span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><i className="h-1.5 w-1.5 rounded-full" style={{ background: hue }} /></span>
+          <span className="text-[9px] uppercase tracking-[0.08em] text-fg-3">{id}</span>
+        </div>
+        {rows[id].map((r, i) => (
+          <div key={i} className={`flex gap-2.5 ${i === 0 ? "text-fg" : ""}`}>
+            <span className="w-3 select-none text-right text-fg-3/60">{i + 1}</span>
+            <span className="truncate">{r}{i === rows[id].length - 1 && <i className="ml-0.5 inline-block h-3 w-[5px] translate-y-0.5 animate-pulse" style={{ background: hue }} />}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -61,12 +69,12 @@ export default function PlatformSection() {
       <div id="agents" className="mt-12">
         <div ref={scroller} data-reveal-stagger className="hide-scroll mx-auto flex max-w-[1100px] snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:px-8 lg:px-0">
           {agents.map((a) => (
-            <article key={a.id} tabIndex={0} className="group w-[290px] shrink-0 snap-start rounded-xl border border-line bg-card/80 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-white/25 focus-visible:-translate-y-1 focus-visible:border-white/25 focus-visible:outline-none">
+            <article key={a.id} tabIndex={0} className="group flex w-[290px] shrink-0 flex-col snap-start rounded-xl border border-line bg-card/80 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-white/25 focus-visible:-translate-y-1 focus-visible:border-white/25 focus-visible:outline-none">
               <AgentArt id={a.id} hue={a.hue} />
-              <div className="p-5">
-                <h3 className="text-[26px] tracking-[-0.02em]">{a.name}</h3>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-fg-3">{a.tag}</p>
-                <p className="mt-4 text-[13px] leading-[1.5] text-fg-2">{a.desc}</p>
+              <div className="flex flex-col p-5 pt-4">
+                <h3 className="text-[24px] leading-tight tracking-[-0.02em]">{a.name}</h3>
+                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-fg-3">{a.tag}</p>
+                <p className="mt-3 text-[13px] leading-[1.55] text-fg-2">{a.desc}</p>
               </div>
             </article>
           ))}
