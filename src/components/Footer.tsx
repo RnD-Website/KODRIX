@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { footerCols } from "@/data/content";
 
-const routes: Record<string, string> = { Overview: "/platform", "AI Agents": "/agents", "Agent Workspace": "/platform", Integrations: "/platform", Documentation: "/developers", "API Reference": "/developers", GitHub: "/developers", Changelog: "/developers", Blog: "/resources", Guides: "/resources", "Case Studies": "/resources", About: "/about", Contact: "/contact", Careers: "/careers" };
+const routes: Record<string, string> = { Overview: "/platform", "AI Agents": "/agents", "Agent Workspace": "/agent-workspace", Integrations: "/integrations", Documentation: "/documentation", "API Reference": "/api-reference", GitHub: "/github", Changelog: "/changelog", Blog: "/blog", Guides: "/guides", "Case Studies": "/case-studies", About: "/about", Contact: "/contact", Careers: "/careers" };
 import Logo from "./ui/Logo";
 
 const Social = ({ label, d }: { label: string; d: string }) => (
