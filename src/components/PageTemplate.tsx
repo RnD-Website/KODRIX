@@ -6,6 +6,9 @@ import Navigation from "./Navigation";
 import Footer from "./Footer";
 import Card from "./ui/Card";
 import RevealRoot from "./RevealRoot";
+import Mock from "./pages/Mock";
+import { CtaBand } from "./pages/Sections";
+import { wrap } from "@/lib/ui";
 
 function Form({ kind }: { kind: "contact" | "signin" }) {
   const [sent, setSent] = useState(false);
@@ -22,32 +25,36 @@ function Form({ kind }: { kind: "contact" | "signin" }) {
   );
 }
 
+const streaks = { background: "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 56px, rgba(0,0,0,.5) 56px 64px), linear-gradient(180deg,#8a3410 0%,#ef5a00 38%,#5a1d0a 72%,#000 100%)" } as const;
+
 export default function PageTemplate({ page }: { page: PageDef }) {
+  const legal = page.eyebrow === "Legal";
+  const centered = !legal && !page.form;
   return (
     <>
       <Navigation />
       <RevealRoot>
         <main id="main">
-          <section className="relative isolate overflow-hidden">
-            <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-cover bg-top" style={{ backgroundImage: "url(/img/hero-streaks.svg?v=2)" }}>
-              <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 to-black" />
-            </div>
-            <div className="mx-auto max-w-[1100px] px-5 pb-20 pt-[150px] md:px-8 md:pb-24 md:pt-[190px] lg:px-0">
-              <p className="eyebrow">{page.eyebrow}</p>
-              <h1 className="font-pixel mt-5 max-w-[760px] text-[40px] leading-[1.02] sm:text-[56px] md:text-[64px]">{page.title}</h1>
-              <p className="mt-6 max-w-[560px] text-[17px] leading-[1.5] text-white md:text-[19px]">{page.lede}</p>
-              {page.cta && <Link href={page.cta.href} className="btn-primary mt-9 inline-flex h-[44px] items-center rounded-lg px-6">{page.cta.label}</Link>}
+          <section className="relative isolate overflow-hidden pb-16 pt-[150px] md:pb-20 md:pt-[180px]">
+            <div aria-hidden className="kx-streaks absolute inset-x-0 top-0 -z-10 h-[440px] opacity-60" style={streaks} />
+            <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[440px] bg-gradient-to-b from-black/40 to-black" />
+            <div className={`${wrap} ${centered ? "text-center" : ""}`}>
+              <p className={`eyebrow ${centered ? "justify-center" : ""}`}>{page.eyebrow}</p>
+              <h1 className={`font-pixel mt-5 text-[38px] leading-[1.05] sm:text-[50px] md:text-[58px] ${centered ? "mx-auto max-w-[760px]" : "max-w-[760px]"}`}>{page.title}</h1>
+              <p className={`mt-6 text-[16px] leading-[1.55] text-white/85 md:text-[17px] ${centered ? "mx-auto max-w-[540px]" : "max-w-[540px]"}`}>{page.lede}</p>
+              {page.cta && <Link href={page.cta.href} className="btn-primary mt-8 inline-flex h-[44px] items-center whitespace-nowrap rounded-lg px-6">{page.cta.label}</Link>}
+              {page.visual && <div className="mx-auto mt-14 max-w-[760px] text-left"><Mock variant={page.visual} /></div>}
             </div>
           </section>
 
           {page.features && (
-            <section className="mx-auto max-w-[1100px] px-5 py-16 md:px-8 lg:px-0">
-              {page.featuresTitle && <h2 className="kx-h2 mb-12">{page.featuresTitle}</h2>}
+            <section className={`${wrap} kx-section !pt-8`}>
+              {page.featuresTitle && <><p className="eyebrow mb-4">{page.eyebrow}</p><h2 className="kx-h2 mb-12">{page.featuresTitle}</h2></>}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {page.features.map((f, i) => (
-                  <Card key={f.title} as="article" data-reveal className="p-8">
-                    <span className="font-mono text-[11px] text-fg-3">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-8 text-[20px] leading-6 text-fg">{f.title}</h3>
+                  <Card key={f.title} as="article" data-reveal className="flex min-h-[210px] flex-col p-7">
+                    <span className="font-mono text-[11px] text-[#f7732b]">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-auto text-[21px] leading-6 text-fg">{f.title}</h3>
                     <p className="mt-2 text-[14px] leading-[22px] text-fg-2">{f.desc}</p>
                   </Card>
                 ))}
@@ -56,25 +63,41 @@ export default function PageTemplate({ page }: { page: PageDef }) {
           )}
 
           {page.steps && (
-            <section className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 lg:px-0">
+            <section className={`${wrap} kx-section`}>
               <h2 className="kx-h2 mb-12">{page.stepsTitle}</h2>
-              <ol className="grid gap-6 md:grid-cols-5">
-                {page.steps.map((s, i) => (
-                  <li key={s.title} className="border-t border-white/15 pt-4"><span className="font-mono text-[11px] text-blue">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-3 text-[17px]">{s.title}</h3><p className="mt-1 text-[14px] leading-5 text-fg-2">{s.desc}</p></li>
+              <ol className="grid gap-4 md:grid-cols-5">
+                {page.steps.map((st, i) => (
+                  <Card key={st.title} as="li" flat className="p-6"><span className="font-mono text-[11px] text-[#f7732b]">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-6 text-[17px] leading-6">{st.title}</h3><p className="mt-2 text-[13px] leading-5 text-fg-2">{st.desc}</p></Card>
                 ))}
               </ol>
             </section>
           )}
 
-          {page.prose && (
-            <section className="mx-auto max-w-[760px] px-5 py-12 md:px-8 lg:px-0 lg:ml-[max(0px,calc((100vw-1100px)/2))]">
-              {page.prose.map((s) => (<div key={s.h} className="mb-8"><h2 className="text-[20px] text-fg">{s.h}</h2><p className="mt-2 text-[15px] leading-[1.65] text-fg-2">{s.p}</p></div>))}
+          {page.prose && !legal && (
+            <section className={`${wrap} pb-16`}>
+              {page.prose.map((s) => (
+                <Card key={s.h} flat className="p-7 md:p-9"><p className="eyebrow mb-3">{s.h}</p><p className="max-w-[640px] text-[15px] leading-[1.65] text-fg-2">{s.p}</p></Card>
+              ))}
             </section>
           )}
 
-          {page.form && <section className="mx-auto max-w-[1100px] px-5 pb-24 md:px-8 lg:px-0"><Form kind={page.form} /></section>}
-          <div className="h-16" />
+          {page.prose && legal && (
+            <section className={`${wrap} pb-24`}>
+              <div className="max-w-[720px] divide-y divide-white/10 border-y border-white/10">
+                {page.prose.map((s) => (<div key={s.h} className="py-8"><h2 className="text-[22px] text-fg">{s.h}</h2><p className="mt-3 text-[15px] leading-[1.7] text-fg-2">{s.p}</p></div>))}
+              </div>
+            </section>
+          )}
+
+          {page.form && (
+            <section className={`${wrap} pb-24`}>
+              <Card flat className="max-w-[620px] p-7 md:p-10"><Form kind={page.form} /></Card>
+            </section>
+          )}
+
+          {centered && !page.cta && <CtaBand />}
+          {centered && page.cta && <CtaBand title="See what KODRIX can build for you." />}
         </main>
       </RevealRoot>
       <Footer />
