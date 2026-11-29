@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import LogoStrip from "@/components/LogoStrip";
+import PlatformSection from "@/components/PlatformSection";
 import DemoSection from "@/components/DemoSection";
 import WorkflowSection from "@/components/WorkflowSection";
 import PipelineSection from "@/components/PipelineSection";
@@ -18,6 +19,7 @@ export default function Home() {
         <main id="main">
           <Hero />
           <LogoStrip />
+          <PlatformSection />
           <DemoSection />
           <WorkflowSection />
           <PipelineSection />
