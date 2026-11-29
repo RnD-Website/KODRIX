@@ -1,34 +1,43 @@
 import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import RevealRoot from "@/components/RevealRoot";
 import ContactForm from "@/components/pages/ContactForm";
 
 export const metadata: Metadata = { title: "Contact — KODRIX", description: "Start building with KODRIX." };
 
+const streaks = { background: "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 56px, rgba(0,0,0,.5) 56px 64px), linear-gradient(180deg,#8a3410 0%,#ef5a00 38%,#5a1d0a 72%,#000 100%)" } as const;
+const points = ["Agents that learn your codebase before they touch it.", "Every change arrives as a diff you review.", "Scoped permissions and isolated runs."];
+
 export default function Contact() {
   return (
     <>
-      <Navigation light />
-      <main id="main" className="bg-white text-black">
-        <div className="mx-auto grid min-h-[980px] max-w-[1100px] gap-10 px-5 pb-24 pt-[110px] md:grid-cols-2 md:gap-14 md:px-8 lg:px-0">
-          <ContactForm />
-          <aside className="relative hidden overflow-hidden rounded-[22px] p-9 text-white md:block" style={{ background: "linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7)), radial-gradient(120% 70% at 20% 0%,#8a6a2c,transparent), linear-gradient(160deg,#3b3a86,#0a0d1c 60%,#2a1a14)" }}>
-            <p className="flex items-center gap-2 text-[15px] font-semibold"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="10" fill="#fff" /><path d="M6.5 5.5v9M6.5 10l5.5-4.5M6.8 10l5.2 4.5" stroke="#000" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>KODRIX</p>
-            <h2 className="mt-16 font-serif text-[44px] leading-[1.05] tracking-tight">AI engineering<br />that <em>ships</em> itself.</h2>
-            <ul className="mt-9 space-y-4 text-[15px] text-white/90">
-              <li className="flex gap-3"><i className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f7732b]" />Agents that learn your codebase before they touch it.</li>
-              <li className="flex gap-3"><i className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f7732b]" />Every change arrives as a diff you review.</li>
-              <li className="flex gap-3"><i className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f7732b]" />Scoped permissions and isolated runs.</li>
-            </ul>
-            <div className="mt-10 rounded-xl bg-white/95 p-5 text-black shadow-xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-black/50">How it works</p>
-              <div className="mt-3 grid grid-cols-3 gap-3 text-[13px]"><span><b className="block text-[18px]">01</b>Describe</span><span><b className="block text-[18px]">02</b>Review</span><span><b className="block text-[18px]">03</b>Ship</span></div>
+      <Navigation />
+      <RevealRoot>
+        <main id="main" className="relative isolate overflow-hidden">
+          <div aria-hidden className="kx-streaks absolute inset-x-0 top-0 -z-10 h-[460px] opacity-70" style={{ ...streaks, maskImage: "linear-gradient(180deg,#000 30%,transparent)", WebkitMaskImage: "linear-gradient(180deg,#000 30%,transparent)" }} />
+          <div className="mx-auto max-w-[1100px] px-5 pb-24 pt-[130px] md:px-8 lg:px-0">
+            <p className="eyebrow">Contact</p>
+            <h1 className="font-pixel mt-5 text-[40px] leading-[1.05] sm:text-[56px]">Start building.</h1>
+            <p className="kx-lede mt-5 max-w-[520px]">Get started by connecting with our team. Tell us what you want to ship and we&apos;ll show you how KODRIX fits your workflow.</p>
+
+            <div className="mt-12 grid items-start gap-6 md:grid-cols-[1.1fr_1fr]">
+              <ContactForm />
+              <aside className="kx-card kx-card--flat p-6 sm:p-8">
+                <p className="eyebrow">Why KODRIX</p>
+                <ul className="mt-5 space-y-4 text-[15px] leading-6 text-fg-2">
+                  {points.map((t) => (<li key={t} className="flex gap-3"><i className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ef5a00] shadow-[0_0_10px_#ef5a00]" />{t}</li>))}
+                </ul>
+                <div className="mt-8 grid grid-cols-3 gap-3 rounded-xl border border-line bg-black/30 p-4">
+                  {[["01", "Describe"], ["02", "Review"], ["03", "Ship"]].map(([n, l]) => (<div key={n}><b className="font-pixel block text-[22px] text-fg">{n}</b><span className="text-[13px] text-fg-2">{l}</span></div>))}
+                </div>
+                <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-3">Works with the tools you already use</p>
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-fg-2"><span>GitHub</span><span>Next.js</span><span>Node.js</span><span>Docker</span></p>
+              </aside>
             </div>
-            <p className="mt-9 text-[13px] text-white/70">Works with the tools you already use</p>
-            <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[17px] font-medium text-white/85"><span>GitHub</span><span>Next.js</span><span>Node.js</span><span>Docker</span></p>
-          </aside>
-        </div>
-      </main>
+          </div>
+        </main>
+      </RevealRoot>
       <Footer />
     </>
   );
