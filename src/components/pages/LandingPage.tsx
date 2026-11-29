@@ -3,7 +3,7 @@ import Navigation from "../Navigation";
 import Footer from "../Footer";
 import RevealRoot from "../RevealRoot";
 import { Faq, CtaBand } from "./Sections";
-import { CenterHero, ConnectStrip, ListPanel, SpeedStrip, FeatureCards } from "./LandingSections";
+import { CenterHero, ConnectStrip, ListPanel, SpeedStrip, FeatureSections } from "./LandingSections";
 
 export default function LandingPage({ d, back }: { d: Landing; back: string }) {
   return (
@@ -15,7 +15,7 @@ export default function LandingPage({ d, back }: { d: Landing; back: string }) {
           <ConnectStrip />
           <ListPanel eyebrow="Why KODRIX" title={d.whyTitle} items={d.why} mocks={[d.whyMock, d.rows[0].mock, d.rows[1].mock]} />
           <SpeedStrip title={d.outTitle} items={d.out} />
-          <FeatureCards rows={d.rows} />
+          <FeatureSections rows={d.rows} why={d.why} />
           <Faq title="Questions teams ask us" items={d.faq} />
           <CtaBand />
         </main>
