@@ -6,6 +6,7 @@ export type PageDef = {
   prose?: { h: string; p: string }[];
   form?: "contact" | "signin";
   cta?: { label: string; href: string };
+  visual?: "task" | "diff" | "kpi" | "terminal" | "tools" | "review";
 };
 
 const legalNote = "Template text for the KODRIX demo site. It is not legal advice — have counsel review before launch.";
@@ -19,7 +20,7 @@ export const pages: PageDef[] = [
       { title: "CLI", desc: "Run agents from your terminal." }, { title: "Changelog", desc: "What shipped and when." },
     ],
     prose: [{ h: "Status", p: "Developer docs are placeholders in this demo site. Connect your real documentation URLs in src/data/pages.ts." }],
-    cta: { label: "Get access", href: "/contact" } },
+    visual: "terminal", cta: { label: "Get access", href: "/contact" } },
   { slug: "resources", nav: "Resources", eyebrow: "Resources", title: "Learn how teams build with agents.",
     lede: "Guides, write-ups and examples on working with AI coding agents.",
     featuresTitle: "Latest",
