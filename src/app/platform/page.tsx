@@ -35,7 +35,7 @@ export default function Platform() {
       <RevealRoot>
         <main id="main">
           <section className="relative isolate overflow-hidden pb-16 pt-[150px] md:pt-[167px]">
-            <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[420px] opacity-60" style={{ background: "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 56px, rgba(0,0,0,.5) 56px 64px), linear-gradient(180deg,#8a3410 0%,#ef5a00 35%,#5a1d0a 70%,#000 100%)" }} />
+            <div aria-hidden className="kx-streaks absolute inset-x-0 top-0 -z-10 h-[420px] opacity-60" style={{ background: "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 56px, rgba(0,0,0,.5) 56px 64px), linear-gradient(180deg,#8a3410 0%,#ef5a00 35%,#5a1d0a 70%,#000 100%)" }} />
             <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-black/30 to-black" />
             <div className={wrap}>
               <p className="eyebrow">The KODRIX platform</p>
