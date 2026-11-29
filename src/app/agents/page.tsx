@@ -15,7 +15,7 @@ export default function Index() {
       <main id="main">
         <section className="relative isolate overflow-hidden pb-16 pt-[190px]">
           <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-cover bg-top" style={{ backgroundImage: "url(/img/hero-streaks.svg?v=2)" }}><div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 to-black" /></div>
-          <div className={wrap}><p className="eyebrow">agents</p><h1 className="font-pixel mt-5 max-w-[720px] text-[44px] leading-[1.02] md:text-[64px]">Six agents. One engineering team.</h1></div>
+          <div className={`${wrap} text-center`}><p className="eyebrow justify-center">agents</p><h1 className="font-pixel mx-auto mt-5 max-w-[720px] text-[44px] leading-[1.02] md:text-[64px]">Six agents. One engineering team.</h1></div>
         </section>
         <section className={`${wrap} grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
           {agents.map((s, i) => (
