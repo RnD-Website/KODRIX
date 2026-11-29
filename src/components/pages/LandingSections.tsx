@@ -14,7 +14,7 @@ const streaks = {
 export function CenterHero({ eyebrow, title, lede, cta2, mocks }: { eyebrow: string; title: string; lede: string; cta2: { label: string; href: string }; mocks: [MockVariant, MockVariant, MockVariant] }) {
   return (
     <section className="relative isolate overflow-hidden pb-0 pt-[150px] text-center md:pt-[180px]">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[760px] opacity-70" style={streaks} />
+      <div aria-hidden className="kx-streaks absolute inset-x-0 top-0 -z-10 h-[760px] opacity-70" style={streaks} />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[760px] bg-gradient-to-b from-black/60 via-transparent to-black" />
       <div className={wrap}>
         <p className="eyebrow justify-center">{eyebrow}</p>
@@ -25,9 +25,9 @@ export function CenterHero({ eyebrow, title, lede, cta2, mocks }: { eyebrow: str
           <Link href={cta2.href} className="btn-ghost">{cta2.label}</Link>
         </div>
         <div className="relative mx-auto mt-16 grid max-w-[1000px] grid-cols-1 items-end gap-4 md:grid-cols-[1fr_1.35fr_1fr]">
-          <div className="hidden h-[300px] overflow-hidden md:block"><Mock variant={mocks[0]} className="rounded-b-none" /></div>
-          <div className="h-[340px] overflow-hidden"><Mock variant={mocks[1]} className="rounded-b-none" /></div>
-          <div className="hidden h-[300px] overflow-hidden md:block"><Mock variant={mocks[2]} className="rounded-b-none" /></div>
+          <div data-float="9" className="hidden h-[300px] overflow-hidden md:block"><Mock variant={mocks[0]} className="rounded-b-none" /></div>
+          <div data-float="6" className="h-[340px] overflow-hidden"><Mock variant={mocks[1]} className="rounded-b-none" /></div>
+          <div data-float="11" className="hidden h-[300px] overflow-hidden md:block"><Mock variant={mocks[2]} className="rounded-b-none" /></div>
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent" />
         </div>
       </div>
@@ -91,22 +91,37 @@ export function SpeedStrip({ title, items }: { title: string; items: { title: st
   );
 }
 
-/** Big dark feature cards with the product UI sitting at the bottom edge. First is full width, the rest pair up. */
-export function FeatureCards({ rows }: { rows: { title: string; desc: string; mock: MockVariant }[] }) {
+const Head = ({ eyebrow, title, lede }: { eyebrow: string; title: string; lede: string }) => (
+  <header className="mb-10 max-w-[620px]"><p className="eyebrow mb-4">{eyebrow}</p><h2 className="kx-h2">{title}</h2><p className="kx-lede">{lede}</p></header>
+);
+
+/** Reference pattern: heading + lede, then one full-width card (caption inside, product UI at the edge), then a heading and a pair of cards. */
+export function FeatureSections({ rows, why }: { rows: { title: string; desc: string; mock: MockVariant }[]; why: { title: string; desc: string }[] }) {
   return (
-    <section className={`${wrap} space-y-4 pb-10`}>
-      {rows.map((r, i) => (
-        <Card key={r.title} flat data-reveal className={`overflow-hidden ${i === 0 ? "" : ""}`}>
-          <div className={i === 0 ? "grid items-center gap-8 p-8 md:grid-cols-[1fr_1.2fr] md:p-12" : "p-8 md:p-10"}>
-            <div>
-              <p className="eyebrow mb-4">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="text-[26px] leading-[1.12] tracking-tight md:text-[34px]">{r.title}</h3>
-              <p className="mt-4 max-w-[440px] text-[15px] leading-[1.6] text-fg-2">{r.desc}</p>
-            </div>
-            <div className={i === 0 ? "" : "mt-8 max-h-[300px] overflow-hidden"}><Mock variant={r.mock} /></div>
+    <>
+      <section className={`${wrap} kx-section`}>
+        <Head eyebrow="Build" title={rows[0].title} lede={rows[0].desc} />
+        <Card flat data-reveal className="relative min-h-[420px] overflow-hidden">
+          <div className="absolute bottom-8 left-8 z-10 max-w-[300px] md:bottom-10 md:left-10">
+            <h3 className="text-[16px] leading-6">{why[0].title}</h3>
+            <p className="mt-2 text-[13px] leading-5 text-fg-2">{why[0].desc}</p>
           </div>
+          <div className="absolute inset-x-0 bottom-0 top-10 mx-auto hidden max-w-[520px] overflow-hidden md:block"><Mock variant={rows[0].mock} className="rounded-b-none" /></div>
+          <div className="mt-[220px] px-4 md:hidden"><Mock variant={rows[0].mock} /></div>
         </Card>
-      ))}
-    </section>
+      </section>
+      <section className={`${wrap} kx-section`}>
+        <Head eyebrow="Review" title="Every change stays reviewable." lede="Diffs, tests and approvals at each step, so you decide what ships." />
+        <div className="grid gap-4 md:grid-cols-2">
+          {rows.slice(1, 3).map((r, i) => (
+            <Card key={r.title} flat data-reveal className="flex min-h-[460px] flex-col overflow-hidden p-8">
+              <h3 className="text-[16px] leading-6">{r.title}</h3>
+              <p className="mt-2 max-w-[360px] text-[13px] leading-5 text-fg-2">{r.desc}</p>
+              <div className="mt-auto -mb-8 pt-8"><Mock variant={r.mock} className="rounded-b-none" /></div>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

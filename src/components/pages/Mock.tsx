@@ -1,5 +1,5 @@
 /** Original product-UI mock cards (illustrative, simulated data) used across inner pages. */
-const shell = "relative overflow-hidden rounded-[14px] text-left";
+const shell = "kx-media relative overflow-hidden rounded-[14px] text-left";
 const shellStyle = { background: "linear-gradient(180deg,rgba(26,23,21,.96),rgba(10,10,11,.98))", boxShadow: "0 0 0 1px rgba(255,255,255,.09), 0 30px 70px -30px rgba(239,90,0,.35), inset 0 1px 0 rgba(255,255,255,.06)" } as const;
 
 function Chrome({ title, right }: { title: string; right?: string }) {
@@ -11,7 +11,7 @@ function Chrome({ title, right }: { title: string; right?: string }) {
   );
 }
 const Tool = ({ name, state, tone = "ok" }: { name: string; state: string; tone?: "ok" | "run" }) => (
-  <div className="flex items-center justify-between rounded-lg border border-white/[.08] bg-white/[.03] px-3 py-2 font-mono text-[11px]">
+  <div className="kx-row flex items-center justify-between rounded-lg border border-white/[.08] bg-white/[.03] px-3 py-2 font-mono text-[11px]">
     <span className="text-[#ffd58a]">{name}</span>
     <span className={`flex items-center gap-1.5 ${tone === "ok" ? "text-[#7be3a1]" : "text-[#ffb48a]"}`}><i className={`h-1.5 w-1.5 rounded-full ${tone === "ok" ? "bg-[#38d27a]" : "animate-pulse bg-[#f7732b]"}`} />{state}</span>
   </div>
@@ -46,7 +46,7 @@ export default function Mock({ variant, className = "" }: { variant: MockVariant
         <div className="p-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-white/45">Tasks reviewed and merged</p>
           <div className="mt-6 flex h-[120px] items-end gap-2">
-            {[28, 36, 33, 48, 52, 60, 66, 74].map((h, i) => (<i key={i} className="flex-1 rounded-t-[3px]" style={{ height: `${h}%`, background: i > 5 ? "linear-gradient(180deg,#f7732b,#c94a00)" : "rgba(255,255,255,.14)" }} />))}
+            {[28, 36, 33, 48, 52, 60, 66, 74].map((h, i) => (<i key={i} className="kx-bar flex-1 rounded-t-[3px]" style={{ height: `${h}%`, background: i > 5 ? "linear-gradient(180deg,#f7732b,#c94a00)" : "rgba(255,255,255,.14)" }} />))}
           </div>
           <div className="mt-4 flex justify-between font-mono text-[10px] text-white/40"><span>Week 1</span><span>Week 8</span></div>
         </div>
