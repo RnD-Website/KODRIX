@@ -69,12 +69,14 @@ export default function PlatformSection() {
       <div id="agents" className="mt-12">
         <div ref={scroller} data-reveal-stagger className="hide-scroll mx-auto flex max-w-[1100px] snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:px-8 lg:px-0">
           {agents.map((a) => (
-            <article key={a.id} tabIndex={0} className="group flex w-[290px] shrink-0 flex-col snap-start rounded-xl border border-line bg-card/80 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-white/25 focus-visible:-translate-y-1 focus-visible:border-white/25 focus-visible:outline-none">
-              <AgentArt id={a.id} hue={a.hue} />
-              <div className="flex flex-col p-5 pt-4">
-                <h3 className="text-[24px] leading-tight tracking-[-0.02em]">{a.name}</h3>
-                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-fg-3">{a.tag}</p>
-                <p className="mt-3 text-[13px] leading-[1.55] text-fg-2">{a.desc}</p>
+            <article key={a.id} tabIndex={0} className="group flex w-[290px] shrink-0 snap-start focus-visible:outline-none">
+              <div className="flex w-full flex-col rounded-xl border border-line bg-card/80 transition-[transform,border-color] duration-500 group-hover:-translate-y-1 group-hover:border-white/25 group-focus-visible:-translate-y-1 group-focus-visible:border-white/25">
+                <AgentArt id={a.id} hue={a.hue} />
+                <div className="flex flex-1 flex-col p-5 pt-4">
+                  <h3 className="text-[24px] leading-tight tracking-[-0.02em]">{a.name}</h3>
+                  <p className="mt-1.5 min-h-[30px] font-mono text-[10px] uppercase tracking-[0.06em] text-fg-3">{a.tag}</p>
+                  <p className="mt-3 text-[13px] leading-[1.55] text-fg-2">{a.desc}</p>
+                </div>
               </div>
             </article>
           ))}
