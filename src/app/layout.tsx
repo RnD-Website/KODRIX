@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">Skip to content</a>
+        <div aria-hidden className="gridlines pointer-events-none fixed inset-0 z-0 mx-auto hidden max-w-[1100px] md:block">{[0,1,2,3,4,5,6].map((i)=>(<i key={i} className="absolute inset-y-0 w-px bg-white/[.07]" style={{left:`${i*16.6667}%`}} />))}</div>
         <Providers>{children}</Providers>
         <CookieConsent />
       </body>
