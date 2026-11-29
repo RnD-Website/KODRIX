@@ -1,93 +1,91 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { demoPrompts, agents } from "@/data/content";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { agents as solutions } from "@/data/solutions";
 import { track } from "@/lib/analytics";
-import Container from "./ui/Container";
-import CodeEditor from "./developer/CodeEditor";
-import TaskTimeline, { type TaskItem } from "./developer/TaskTimeline";
 
-const TASKS = ["Read repository", "Scaffold routes", "Generate components", "Run tests", "Review changes"];
-type Phase = "idle" | "running" | "done";
+/** Stacked-slat rail: 1110x440 rail, 602px active panel, slats peek out at 246/124/61/31px steps. */
+const PEEK = [246, 124, 61, 31, 16, 8];
+const STRIP = 30;
+const arts = [
+  "linear-gradient(150deg,#d9772b 0%,#8a2f1d 55%,#1a0f0c)", "linear-gradient(150deg,#2a5fb0,#0a0d1c 70%)",
+  "linear-gradient(150deg,#e8edef 0%,#7aa8ff 45%,#1c3b73)", "linear-gradient(150deg,#3b3a86,#110f24 70%)", "linear-gradient(150deg,#f7732b,#3b3a86)",
+];
+const grain = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>\")";
 
 export default function DemoSection() {
-  const [prompt, setPrompt] = useState("");
-  const [selected, setSelected] = useState<string[]>(["code", "review"]);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [step, setStep] = useState(0);
-  const [active, setActive] = useState(0); // accordion slat
-  const timer = useRef<ReturnType<typeof setInterval>>(null);
-
-  const run = () => {
-    if (phase === "running") return;
-    setStep(0); setPhase("running"); setActive(1);
-    track("demo_section_start", { agents: selected });
-    let s = 0;
-    timer.current = setInterval(() => {
-      s += 1; setStep(s);
-      if (s >= TASKS.length) { clearInterval(timer.current!); setPhase("done"); setActive(3); track("demo_section_complete"); }
-    }, 1100);
+  const slides = [{ slug: "intro", label: "Your project" }, ...solutions.map((s) => ({ slug: s.slug, label: s.label }))];
+  const [a, setA] = useState(0);
+  const [w, setW] = useState(1102);
+  const [req, setReq] = useState("");
+  const [built, setBuilt] = useState(false);
+  useEffect(() => { const on = () => setW(Math.min(1102, window.innerWidth - 40)); on(); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  const panelW = Math.min(602, w * 0.55);
+  const left = (i: number) => {
+    if (i <= a) return i * STRIP;
+    const k = i - a - 1; let x = a * STRIP + panelW; for (let j = 0; j < k; j++) x += PEEK[j] ?? 8; return x;
   };
-  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
-
-  const tasks: TaskItem[] = TASKS.map((l, i) => ({ label: l, state: phase === "idle" ? "pending" : i < step ? "done" : i === step && phase === "running" ? "active" : phase === "done" ? "done" : "pending" }));
-  const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-
-  const slats = [
-    { k: "Prompt", body: <div className="p-4 font-mono text-[11px] leading-[18px] text-fg-2"><p className="text-fg-3">// your idea</p><p className="mt-2 text-fg">{prompt || demoPrompts[0]}</p></div> },
-    { k: "Progress", body: <div className="p-4"><TaskTimeline tasks={tasks} /></div> },
-    { k: "Code", body: <CodeEditor fileIndex={2} typing={phase === "running"} /> },
-    { k: "Result", body: <div className="grid h-full place-items-center p-4 text-center"><div><p className="font-pixel text-[22px]">{phase === "done" ? "Build completed." : "Waiting."}</p><p className="mt-2 font-mono text-[10px] text-fg-3">{phase === "done" ? "5 files · 12 tests passing (simulated)" : "Press Start building"}</p></div></div> },
-  ];
+  const go = (d: number) => setA((v) => Math.max(0, Math.min(slides.length - 1, v + d)));
 
   return (
-    <section id="demo" className="relative py-20 md:py-28">
-      <Container>
-        <div data-reveal className="grid overflow-hidden rounded-[14px] border border-white/15 bg-gradient-to-br from-[#17171a] to-[#0a0a0b] md:grid-cols-[1.05fr_1fr]">
-          <div className="p-6 md:p-9">
-            <p className="eyebrow">Interactive demo</p>
-            <h2 className="mt-4 text-[26px] leading-[1.15] tracking-[-0.02em] md:text-[30px]">
-              See what KODRIX can build for you. <span className="text-fg-2">Describe your next idea and let your AI engineering team take it from concept to code.</span>
-            </h2>
-
-            <label htmlFor="demo-prompt" className="mt-6 block font-mono text-[10px] uppercase tracking-[0.08em] text-fg-3">Your prompt</label>
-            <textarea id="demo-prompt" rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={demoPrompts[0]}
-              className="mt-2 w-full resize-none rounded-lg border border-line bg-black/50 p-3 font-mono text-[12px] leading-5 text-fg placeholder:text-fg-3 focus:border-blue/60 focus:outline-none" />
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {demoPrompts.map((p) => (
-                <button key={p} onClick={() => setPrompt(p)} className="max-w-full truncate rounded-full border border-line-2 px-2.5 py-1 font-mono text-[10px] text-fg-2 transition hover:border-blue/50 hover:text-fg">{p.length > 44 ? p.slice(0, 44) + "…" : p}</button>
-              ))}
-            </div>
-
-            <fieldset className="mt-5">
-              <legend className="font-mono text-[10px] uppercase tracking-[0.08em] text-fg-3">Agents</legend>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {agents.map((a) => (
-                  <button key={a.id} role="checkbox" aria-checked={selected.includes(a.id)} onClick={() => toggle(a.id)}
-                    className={`rounded-md border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.05em] transition ${selected.includes(a.id) ? "border-blue bg-blue/20 text-fg" : "border-line-2 text-fg-2 hover:border-line"}`}>{a.name.replace(" Agent", "")}</button>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="mt-6 flex items-center gap-4">
-              <button onClick={run} disabled={phase === "running" || selected.length === 0} className="btn-primary h-10 px-5 disabled:opacity-60">{phase === "running" ? "Building…" : phase === "done" ? "Run again" : "Start building"}</button>
-              <span className="font-mono text-[10px] text-fg-3">Simulated · no AI backend connected</span>
-            </div>
+    <section id="agents" className="relative pb-[150px] pt-[87px] md:pt-[87px]">
+      <div className="mx-auto max-w-[1102px] px-5 md:px-0">
+        <header className="relative flex items-end justify-between gap-6">
+          <div className="max-w-[820px]">
+            <p className="eyebrow mb-[10px]">Agents</p>
+            <h2 data-reveal className="font-pixel text-[36px] leading-[1.2] sm:text-[44px] md:text-[52.63px] md:whitespace-nowrap">KODRIX agents are flexible.</h2>
+            <p className="mt-4 text-[16px] leading-[27px] text-white/70 md:text-[18px]">Swap rigid workflows for agents that adapt to your project and its unique needs.</p>
           </div>
-
-          {/* accordion slats */}
-          <div className="flex min-h-[320px] gap-px border-t border-line md:min-h-[440px] md:border-l md:border-t-0" role="tablist" aria-label="Demo output">
-            {slats.map((s, i) => (
-              <div key={s.k} role="tab" tabIndex={0} aria-selected={active === i}
-                onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
-                className="relative overflow-hidden bg-[#0a0b10] transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
-                style={{ flex: active === i ? "6 1 0" : "1 1 0", minWidth: 34 }}>
-                <span className={`absolute left-2 top-3 z-10 origin-top-left font-mono text-[9px] uppercase tracking-[0.1em] text-fg-3 transition-opacity ${active === i ? "opacity-0" : "opacity-100"}`} style={{ writingMode: "vertical-rl" }}>{s.k}</span>
-                <div className={`h-full transition-opacity duration-500 ${active === i ? "opacity-100" : "opacity-0"}`} style={{ minWidth: 240 }}>{s.body}</div>
-              </div>
+          <div className="hidden gap-1 md:flex">
+            {[-1, 1].map((d) => (
+              <button key={d} onClick={() => go(d)} aria-label={d < 0 ? "Previous" : "Next"} disabled={(d < 0 && a === 0) || (d > 0 && a === slides.length - 1)}
+                className="grid h-11 w-11 place-items-center rounded-lg text-white transition enabled:hover:brightness-125 disabled:opacity-40" style={{ background: "linear-gradient(123.37deg,#3b3b3e 13.97%,#2a2a2d 87%)" }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden style={{ transform: d < 0 ? "scaleX(-1)" : undefined }}><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
             ))}
           </div>
+        </header>
+
+        <div className="mt-[59px] rounded-[7px] bg-[#0d1114] p-1" style={{ boxShadow: "0 0 0 1px rgba(255,255,255,.07)" }}>
+          <div className="relative h-[460px] overflow-hidden rounded-[3px] md:h-[432px]" style={{ width: "100%" }}>
+            {slides.map((s, i) => {
+              const active = i === a;
+              return (
+                <div key={s.slug} className="absolute inset-y-0 overflow-hidden rounded-[4px] transition-[left] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
+                  style={{ left: left(i), width: panelW, zIndex: active ? 50 : i, background: i === 0 ? "linear-gradient(146.27deg,#2e2e30 4.55%,#1f1f21 95.4%)" : "#0d1114" }}>
+                  {i === 0 ? (
+                    <div className="relative h-full p-6">
+                      <span aria-hidden className="pointer-events-none absolute inset-0 opacity-[.07]" style={{ backgroundImage: grain }} />
+                      <h3 className="relative text-[26px] leading-[34px] tracking-tight text-white md:text-[34px]">See how KODRIX will improve your workflow. <span className="text-white/55">Describe what you want to build, or pick an agent on the right.</span></h3>
+                      <form className="absolute inset-x-6 bottom-6" onSubmit={(e) => { e.preventDefault(); setBuilt(true); track("rail_build", { hasText: !!req }); }}>
+                        <div className="relative h-[104px] rounded-xl p-4" style={{ background: "linear-gradient(162.07deg,#141517 4.55%,#030405 95.45%)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.07)" }}>
+                          <label className="sr-only" htmlFor="rail-req">Describe your project</label>
+                          <textarea id="rail-req" value={req} onChange={(e) => { setReq(e.target.value); setBuilt(false); }} placeholder="Describe what you want to build" className="h-[44px] w-full resize-none bg-transparent font-mono text-[13px] leading-5 text-white/90 placeholder:text-white/40 focus:outline-none" />
+                          <button type="submit" className="absolute bottom-2 right-2 h-11 w-[148px] rounded-lg font-mono text-[11px] uppercase tracking-[0.04em] text-white transition hover:brightness-110 active:scale-[.98]" style={{ background: "linear-gradient(155.7deg,#f7732b 13.97%,#dd520c 85%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px -8px rgba(239,90,0,.8)" }}>Build my demo</button>
+                        </div>
+                        <p aria-live="polite" className="mt-3 h-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#ffb48a]">{built ? "Simulated demo — no AI backend connected." : ""}</p>
+                      </form>
+                    </div>
+                  ) : (
+                    <button onClick={() => { setA(i); track("rail_select", { s: s.slug }); }} className="absolute inset-0 block text-left" aria-label={`Show ${s.label}`} aria-pressed={active}>
+                      <span aria-hidden className="absolute inset-0" style={{ background: arts[(i - 1) % arts.length] }} />
+                      <span aria-hidden className="absolute inset-0 opacity-[.18] mix-blend-overlay" style={{ backgroundImage: grain }} />
+                      <span aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(232,237,239,.06),rgba(232,237,239,.06))]" />
+                      <span className="absolute bottom-6 left-6 text-[24px] font-medium leading-[35px] text-white md:text-[31.68px]" style={{ writingMode: active ? "horizontal-tb" : "vertical-rl", transform: active ? undefined : "rotate(180deg)" }}>{s.label}</span>
+                    </button>
+                  )}
+                  {active && i > 0 && (
+                    <div className="absolute inset-x-6 bottom-[72px] z-10 max-w-[440px]">
+                      <p className="text-[15px] leading-6 text-white/90">{solutions[i - 1].lede}</p>
+                      <Link href={`/agents/${s.slug}`} className="btn-primary mt-4 inline-flex h-11 items-center rounded-lg px-5">Explore {s.label} ↗</Link>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
